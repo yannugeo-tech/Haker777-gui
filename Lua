@@ -1,0 +1,241 @@
+local Players = game:GetService("Players")
+local Lighting = game:GetService("Lighting")
+local SoundService = game:GetService("SoundService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local rootPart = character:WaitForChild("HumanoidRootPart")
+local humanoid = character:WaitForChild("Humanoid")
+local camera = workspace.CurrentCamera
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "BanSystemV4_UltimateMenu"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local toggleButton = Instance.new("TextButton")
+toggleButton.Size = UDim2.new(0, 120, 0, 40)
+toggleButton.Position = UDim2.new(0, 20, 0.5, -20)
+toggleButton.Text = "Open Menu"
+toggleButton.TextSize = 18
+toggleButton.Font = Enum.Font.SourceSansBold
+toggleButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+toggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggleButton.BorderSizePixel = 1
+toggleButton.Parent = screenGui
+
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 340, 0, 480)
+mainFrame.Position = UDim2.new(0.5, -170, 0.5, -240)
+mainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+mainFrame.BorderSizePixel = 2
+mainFrame.Visible = false
+mainFrame.Parent = screenGui
+
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 30, 0, 30)
+closeButton.Position = UDim2.new(1, -35, 0, 5)
+closeButton.Text = "X"
+closeButton.TextSize = 18
+closeButton.Font = Enum.Font.SourceSansBold
+closeButton.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
+closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeButton.Parent = mainFrame
+
+local function createMenuButton(text, pos, color)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(0, 280, 0, 40)
+    btn.Position = UDim2.new(0.5, -140, 0, pos)
+    btn.Text = text
+    btn.TextSize = 18
+    btn.Font = Enum.Font.SourceSansBold
+    btn.BackgroundColor3 = color
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.Parent = mainFrame
+    return btn
+end
+
+local banButton = createMenuButton("첫번째 BAN", 45, Color3.fromRGB(150, 0, 0))
+local overlayButton = createMenuButton("Character Overlay", 95, Color3.fromRGB(40, 120, 40))
+local musicButton = createMenuButton("Play Music (Raining Tacos)", 145, Color3.fromRGB(40, 40, 150))
+local redButton = createMenuButton("Red Character", 195, Color3.fromRGB(200, 0, 0))
+
+local glitchButton = createMenuButton("Glitch & Camera Shake", 245, Color3.fromRGB(140, 20, 140))
+local ragdollButton = createMenuButton("Freeze & Ragdoll Chaos", 295, Color3.fromRGB(200, 100, 0))
+local rainButton = createMenuButton("Clone Rain & Explosion", 345, Color3.fromRGB(200, 180, 0))
+local jumpScareButton = createMenuButton("JUMP SCARE!", 395, Color3.fromRGB(80, 0, 150))
+
+local currentSound = nil
+local soundPitch = 1
+
+player.CharacterAdded:Connect(function(newCharacter)
+    character = newCharacter
+    rootPart = character:WaitForChild("HumanoidRootPart")
+    humanoid = character:WaitForChild("Humanoid")
+end)
+
+toggleButton.MouseButton1Click:Connect(function()
+    mainFrame.Visible = not mainFrame.Visible
+    toggleButton.Text = mainFrame.Visible and "Close Menu" or "Open Menu"
+end)
+
+closeButton.MouseButton1Click:Connect(function()
+    mainFrame.Visible = false
+    toggleButton.Text = "Open Menu"
+end)
+
+banButton.MouseButton1Click:Connect(function()
+    screenGui:ClearAllChildren()
+    local msgLabel = Instance.new("TextLabel")
+    msgLabel.Size = UDim2.new(1, 0, 1, 0)
+    msgLabel.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    msgLabel.Text = "your ban haker777 :> 123445678900"
+    msgLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+    msgLabel.TextSize = 50
+    msgLabel.Font = Enum.Font.SourceSansBold
+    msgLabel.Parent = screenGui
+
+    local bodyVelocity = Instance.new("BodyVelocity")
+    bodyVelocity.Velocity = Vector3.new(0, 80, 0)
+    bodyVelocity.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+    bodyVelocity.Parent = rootPart
+    humanoid.PlatformStand = true
+
+    for _, child in pairs(Lighting:GetChildren()) do
+        if child:IsA("Sky") then child:Destroy() end
+    end
+    local hackerSky = Instance.new("Sky")
+    local id = "rbxassetid://10134842183"
+    hackerSky.SkyboxBk = id hackerSky.SkyboxDn = id hackerSky.SkyboxFt = id
+    hackerSky.SkyboxLf = id hackerSky.SkyboxRt = id hackerSky.SkyboxUp = id
+    hackerSky.CelestialBodiesShown = false
+    hackerSky.Parent = Lighting
+    Lighting.Ambient = Color3.fromRGB(255, 0, 0)
+    Lighting.OutdoorAmbient = Color3.fromRGB(50, 0, 0)
+
+    task.wait(4)
+    player:Kick("your ban haker777 :> 123445678900")
+end)
+
+overlayButton.MouseButton1Click:Connect(function()
+    local userId = player.UserId
+    local content, isReady = Players:GetUserThumbnailAsync(userId, Enum.ThumbnailType.AvatarThumbnail, Enum.ThumbnailSize.Size420x420)
+    local overlayGui = Instance.new("ScreenGui")
+    overlayGui.Name = "CharacterOverlayGui"
+    overlayGui.Parent = player:WaitForChild("PlayerGui")
+    local imgLabel = Instance.new("ImageLabel")
+    imgLabel.Size = UDim2.new(1, 0, 1, 0)
+    imgLabel.BackgroundTransparency = 1
+    imgLabel.Image = content
+    imgLabel.Parent = overlayGui
+end)
+
+musicButton.MouseButton1Click:Connect(function()
+    if currentSound then
+        soundPitch = soundPitch + 0.5
+        currentSound.Pitch = soundPitch
+    else
+        local sound = Instance.new("Sound")
+        sound.SoundId = "rbxassetid://142376088"
+        sound.Volume = 1
+        sound.Looped = true
+        sound.Parent = SoundService
+        sound:Play()
+        currentSound = sound
+    end
+end)
+
+redButton.MouseButton1Click:Connect(function()
+    if not character then return end
+    for _, part in pairs(character:GetDescendants()) do
+        if part:IsA("BasePart") then
+            part.Color = Color3.fromRGB(255, 0, 0)
+        elseif part:IsA("MeshPart") then
+            part.TextureID = ""
+            part.Color = Color3.fromRGB(255, 0, 0)
+        elseif part:IsA("Shirt") or part:IsA("Pants") or part:IsA("CharacterMesh") or part:IsA("ShirtGraphic") then
+            part:Destroy()
+        end
+    end
+end)
+
+glitchButton.MouseButton1Click:Connect(function()
+    local glitchFrame = Instance.new("Frame")
+    glitchFrame.Size = UDim2.new(1, 0, 1, 0)
+    glitchFrame.BackgroundTransparency = 0.5
+    glitchFrame.Parent = screenGui
+    
+    task.spawn(function()
+        for i = 1, 100 do
+            glitchFrame.BackgroundColor3 = Color3.fromRGB(math.random(0,255), math.random(0,255), math.random(0,255))
+            local shake = Vector3.new(math.random(-2, 2), math.random(-2, 2), math.random(-2, 2))
+            camera.CFrame = camera.CFrame * CFrame.new(shake)
+            task.wait(0.05)
+        end
+        glitchFrame:Destroy()
+    end)
+end)
+
+ragdollButton.MouseButton1Click:Connect(function()
+    humanoid.PlatformStand = true
+    for _, part in pairs(character:GetChildren()) do
+        if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
+            part.Velocity = Vector3.new(math.random(-50, 50), math.random(20, 50), math.random(-50, 50))
+            part.RotVelocity = Vector3.new(math.random(-10, 10), math.random(-10, 10), math.random(-10, 10))
+        end
+    end
+    task.wait(2)
+    rootPart.Anchored = true
+end)
+
+rainButton.MouseButton1Click:Connect(function()
+    character.Archivable = true
+    task.spawn(function()
+        for i = 1, 30 do
+            local clone = character:Clone()
+            if clone and clone:FindFirstChild("HumanoidRootPart") then
+                clone.HumanoidRootPart.CFrame = rootPart.CFrame * CFrame.new(math.random(-50, 50), math.random(50, 100), math.random(-50, 50))
+                clone.Parent = workspace
+                game:GetService("Debris"):AddItem(clone, 5)
+            end
+            task.wait(0.1)
+        end
+    end)
+    
+    local exp = Instance.new("Explosion")
+    exp.ExplosionType = Enum.ExplosionType.NoCraters
+    exp.Position = rootPart.Position
+    exp.BlastRadius = 20
+    exp.Parent = workspace
+end)
+
+jumpScareButton.MouseButton1Click:Connect(function()
+    local jsFrame = Instance.new("Frame")
+    jsFrame.Size = UDim2.new(1, 0, 1, 0)
+    jsFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    jsFrame.Parent = screenGui
+
+    local userId = player.UserId
+    local content = Players:GetUserThumbnailAsync(userId, Enum.ThumbnailType.AvatarThumbnail, Enum.ThumbnailSize.Size420x420)
+
+    local jsImg = Instance.new("ImageLabel")
+    jsImg.Size = UDim2.new(0, 10, 0, 10)
+    jsImg.Position = UDim2.new(0.5, -5, 0.5, -5)
+    jsImg.Image = content
+    jsImg.ImageColor3 = Color3.fromRGB(255, 0, 0)
+    jsImg.BackgroundTransparency = 1
+    jsImg.Parent = jsFrame
+
+    local jsSound = Instance.new("Sound")
+    jsSound.SoundId = "rbxassetid://9069609268"
+    jsSound.Volume = 3
+    jsSound.Parent = SoundService
+    jsSound:Play()
+
+    jsImg:TweenSizeAndPosition(UDim2.new(1.5, 0, 1.5, 0), UDim2.new(-0.25, 0, -0.25, 0), "Out", "Quad", 0.3, true)
+    
+    task.wait(1.5)
+    jsFrame:Destroy()
+end)
